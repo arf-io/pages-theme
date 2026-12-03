@@ -23,5 +23,13 @@
 {{ content }}
 </main>
 <footer><a href="{{ site.github.repository_url }}">{{ site.github.repository_nwo }}</a></footer>
+<script>
+// Links to files in the repository open on GitHub, where they can be read.
+document.querySelectorAll('main a[href]').forEach(function (a) {
+  var h = a.getAttribute('href');
+  if (/^(#|\/|[a-z][a-z0-9+.-]*:)/i.test(h)) return;
+  a.href = '{{ site.github.repository_url }}/blob/HEAD/' + h.replace(/^\.\//, '');
+});
+</script>
 </body>
 </html>
